@@ -322,6 +322,9 @@ function lerTexto() {
 // ------------------------------ DOCUMENTO ------------------------------------
 const corpo = lerTexto();
 const doc = new Document({
+  creator: 'Roni Chittoni', lastModifiedBy: 'Roni Chittoni',
+  title: `Relatório de Aula Prática: ${CONFIG.componente}, ${CONFIG.aula}`,
+  subject: CONFIG.experimento,
   styles: { default: {
     document: { run: { font: 'Arial', size: 24 } },
     heading1: { run: { font: 'Arial', size: 28, bold: true, color: '000000' } },
