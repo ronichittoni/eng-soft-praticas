@@ -16,7 +16,6 @@ ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 # Valores que o texto do relatório cita literalmente. Se mudarem, o texto precisa ser revisto.
 ESPERADOS = {
-    "A5": ["Qualidade final: 8.60/10"],
     "B2": ["Parâmetros treináveis: 17"],
     "B3": ["Época  10000 | MSE = 0.000239 | acurácia = 100.0%"],
     "B4": ["0.0095", "0.9839", "0.9849", "0.0195", "Acurácia final: 100%"],
@@ -108,8 +107,8 @@ def main():
     if host.exists():
         ambiente.update(json.loads(host.read_text(encoding="utf-8-sig")))
 
-    faltando = sorted(set(["A0", "A5", "A6"] + [f"B{i}" for i in range(1, 10)]) - set(saidas))
-    figs_necessarias = ["A6_fig1.png", "B1_fig1.png", "B5_fig1.png", "B6_fig1.png", "B7_fig1.png", "B8_fig1.png", "B9_fig1.png"]
+    faltando = sorted(set(["A0"] + [f"B{i}" for i in range(1, 10)]) - set(saidas))
+    figs_necessarias = ["B1_fig1.png", "B5_fig1.png", "B6_fig1.png", "B7_fig1.png", "B8_fig1.png", "B9_fig1.png"]
     figs_faltando = [f for f in figs_necessarias if f not in figuras]
 
     divergencias = []

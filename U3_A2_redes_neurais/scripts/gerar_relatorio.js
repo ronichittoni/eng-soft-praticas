@@ -98,13 +98,12 @@ const dim = (file, alvo) => {
   return { file, w, h: Math.round(w * d[1] / d[0]) };
 };
 const FIG = {
-  f1: { ...dim('A6_fig1.png', 600), cap: 'Figura 1 – Saída gráfica da Célula 6 do roteiro: funções de pertinência e superfície de qualidade do sistema fuzzy' },
-  f2: { ...dim('B1_fig1.png', 560), cap: 'Figura 2 – Função de ativação sigmoid e sua derivada (célula B1)' },
-  f3: { ...dim('B5_fig1.png', 600), cap: 'Figura 3 – Evolução do erro quadrático médio e da acurácia ao longo de 10.000 épocas (célula B5)' },
-  f4: { ...dim('B6_fig1.png', 540), cap: 'Figura 4 – Superfície de decisão da rede [2, 4, 1] para XOR, com o limite de decisão em saída = 0,5 (célula B6)' },
-  f5: { ...dim('B7_fig1.png', 600), cap: 'Figura 5 – Mapa de calor da matriz W1 (entrada → camada oculta) antes e depois do treinamento (célula B7)' },
-  f6: { ...dim('B8_fig1.png', 600), cap: 'Figura 6 – Contraprova com um único neurônio: fronteira linear encontrada para AND e OR e ausência de fronteira para XOR (célula B8)' },
-  f7: { ...dim('B9_fig1.png', 540), cap: 'Figura 7 – Teste com 200 amostras sintéticas sobre a superfície de decisão aprendida (célula B9)' },
+  f1: { ...dim('B1_fig1.png', 560), cap: 'Figura 1 – Função de ativação sigmoid e sua derivada (célula B1)' },
+  f2: { ...dim('B5_fig1.png', 600), cap: 'Figura 2 – Evolução do erro quadrático médio e da acurácia ao longo de 10.000 épocas (célula B5)' },
+  f3: { ...dim('B6_fig1.png', 540), cap: 'Figura 3 – Superfície de decisão da rede [2, 4, 1] para XOR, com o limite de decisão em saída = 0,5 (célula B6)' },
+  f4: { ...dim('B7_fig1.png', 600), cap: 'Figura 4 – Mapa de calor da matriz W1 (entrada → camada oculta) antes e depois do treinamento (célula B7)' },
+  f5: { ...dim('B8_fig1.png', 600), cap: 'Figura 5 – Contraprova com um único neurônio: fronteira linear encontrada para AND e OR e ausência de fronteira para XOR (célula B8)' },
+  f6: { ...dim('B9_fig1.png', 540), cap: 'Figura 6 – Teste com 200 amostras sintéticas sobre a superfície de decisão aprendida (célula B9)' },
 };
 const figBlock = (k) => [caption(FIG[k].cap), img(FIG[k].file, FIG[k].w, FIG[k].h), fonte()];
 
@@ -148,22 +147,17 @@ const folhaRosto = [
 // ------------------------------ TABELAS E QUADROS ---------------------------
 // Dados estruturados; no texto entram pelos marcadores [[...]] de relatorio.md.
 const passos = [
-  ['1', 'Leitura do roteiro e identificação da contradição entre o enunciado (rede neural XOR) e o código fornecido (sistema fuzzy); decisão de executar as duas partes.', 'Seção 3.1'],
+  ['1', 'Leitura do roteiro e identificação da incompatibilidade entre a atividade (rede neural XOR) e o código fornecido (sistema fuzzy), que não foi executado.', 'Seção 3.1'],
   ['2', 'Registro do ambiente de execução: versões de Python, NumPy, Matplotlib e sistema operacional (célula A0).', 'Quadro 1; Seção 3.2'],
-  ['3', 'Célula 1 do roteiro: importação de NumPy e Matplotlib e configuração dos gráficos.', 'Seção 3.2'],
-  ['4', 'Células 2 e 3 do roteiro: funções de pertinência triangulares e trapezoidais para Tempo de Espera (rápido, médio, lento) e Cordialidade (baixa, média, alta).', 'Seção 3.2'],
-  ['5', 'Célula 4 do roteiro: regras do sistema fuzzy com operador MIN para o conectivo E e defuzzificação por média ponderada.', 'Seção 3.2'],
-  ['6', 'Célula 5 do roteiro: teste do sistema fuzzy com quatro casos de atendimento.', 'Transcrição na Seção 3.2'],
-  ['7', 'Célula 6 do roteiro: gráficos das funções de pertinência e superfície de qualidade.', 'Figura 1'],
-  ['8', 'Célula B1: definição das quatro entradas e saídas de XOR, da função sigmoid e de sua derivada.', 'Figura 2'],
-  ['9', 'Célula B2: arquitetura [2, 4, 1], inicialização dos pesos com semente fixa (42) e contagem de parâmetros.', 'Transcrição na Seção 3.3.1'],
-  ['10', 'Célula B3: propagação frontal, retropropagação e atualização dos pesos por 10.000 épocas com taxa de aprendizado 0,5.', 'Transcrição na Seção 3.3.2'],
-  ['11', 'Célula B4: avaliação final da rede nas quatro entradas, com predição por limiar 0,5.', 'Tabela 2'],
-  ['12', 'Célula B5: curvas de erro quadrático médio e de acurácia por época.', 'Figura 3'],
-  ['13', 'Célula B6: superfície de decisão sobre o plano (x1, x2) e limite de decisão em 0,5.', 'Figura 4'],
-  ['14', 'Célula B7: pesos e bias antes e depois do treinamento, ativações da camada oculta e mapa de calor de W1.', 'Figura 5; Seção 3.3.5'],
-  ['15', 'Célula B8: contraprova com um único neurônio (sem camada oculta) treinado em AND, OR e XOR.', 'Figura 6'],
-  ['16', 'Célula B9: teste com 200 amostras sintéticas com ruído gaussiano em torno das quatro entradas.', 'Figura 7'],
+  ['3', 'Célula B1: definição das quatro entradas e saídas de XOR, da função sigmoid e de sua derivada.', 'Figura 1'],
+  ['4', 'Célula B2: arquitetura [2, 4, 1], inicialização dos pesos com semente fixa (42) e contagem de parâmetros.', 'Transcrição na Seção 3.2.1'],
+  ['5', 'Célula B3: propagação frontal, retropropagação e atualização dos pesos por 10.000 épocas com taxa de aprendizado 0,5.', 'Transcrição na Seção 3.2.2'],
+  ['6', 'Célula B4: avaliação final da rede nas quatro entradas, com predição por limiar 0,5.', 'Tabela 2'],
+  ['7', 'Célula B5: curvas de erro quadrático médio e de acurácia por época.', 'Figura 2'],
+  ['8', 'Célula B6: superfície de decisão sobre o plano (x1, x2) e limite de decisão em 0,5.', 'Figura 3'],
+  ['9', 'Célula B7: pesos e bias antes e depois do treinamento, ativações da camada oculta e mapa de calor de W1.', 'Figura 4; Seção 3.2.5'],
+  ['10', 'Célula B8: contraprova com um único neurônio (sem camada oculta) treinado em AND, OR e XOR.', 'Figura 5'],
+  ['11', 'Célula B9: teste com 200 amostras sintéticas com ruído gaussiano em torno das quatro entradas.', 'Figura 6'],
 ];
 
 const BLOCOS = {
@@ -177,7 +171,7 @@ const BLOCOS = {
       linha2k('IDE', `${vscode}, extensões Python e Jupyter da Microsoft`),
       linha2k('Linguagem', `Python ${pyVer}, em ambiente virtual dedicado (.venv)`),
       linha2k('Bibliotecas', `NumPy ${AMB.NumPy || ''} (álgebra matricial e geração pseudoaleatória); Matplotlib ${AMB.Matplotlib || ''} (gráficos, backend inline do Jupyter)`),
-      linha2k('Notebook', 'U3_A2_Redes_Neurais_XOR.ipynb, 16 células de código e 4 de texto, executadas em sequência no mesmo kernel'),
+      linha2k('Notebook', 'U3_A2_Redes_Neurais_XOR.ipynb, 10 células de código e 4 de texto, executadas em sequência no mesmo kernel'),
       linha2k('Registro de evidências', 'Saídas de texto e figuras PNG extraídas do próprio .ipynb executado, sem recaptura de tela'),
       linha2k('Repositório', repoLinha),
       linha2('Solução digital', `Visual Studio Code no notebook pessoal do autor (${soNome}) e repositório público no GitHub; o roteiro indicava o Google Colab (https://colab.google/)`),
